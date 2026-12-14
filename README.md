@@ -38,6 +38,29 @@ Sheet has 3 columns:
 3. Click Submit
 4. You will see the answer on the next screen
 
+## Task 2 - AI Answer + Error Logging
+
+### What changed
+- User question + facts from Google Sheets are sent to Gemini (free LLM API).
+- Prompt says: Answer ONLY from the given facts.
+- If answer is not in facts, return: "I don't know"
+
+### Structured Output
+LLM returns only JSON in this exact shape:
+{"answer": "...", "confidence": "high | medium | low"}
+
+A Code node validates this JSON before it is used.
+If JSON is invalid, workflow uses fallback: "I don't know"
+
+### Error Handling
+- If Gemini API call fails (wrong key, no internet, server down), the Error Branch runs.
+- Error is logged in Google Sheets > ErrorLogs tab.
+- ErrorLogs columns: Timestamp | Question | Error
+- Example: Timestamp = $now, Question = user question, Error = error message
+
+### Files
+- My workflow.json = updated n8n workflow (Task 2)
+- README.md = this file
 ## Workflow Screenshot
 ![Workflow Screenshot](screenshot.png)
 
