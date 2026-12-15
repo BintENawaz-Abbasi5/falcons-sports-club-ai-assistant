@@ -68,3 +68,44 @@ If JSON is invalid, workflow uses fallback: "I don't know"
 - n8n
 - Google Sheets
 - n8n Form
+
+# Falcons Sports Club - AI Assistant
+
+This is an AI Assistant for Falcons Sports Club made with n8n.
+It answers questions only from the club facts sheet.
+
+## Today's Fix - 15 Dec 2026
+
+Supervisor ne 2 problems bataye the, dono fix kar diye hain:
+
+### 1. Criterion 1 - Gemini URL Fix
+Pehle HTTP Request node ka URL broken tha, is liye Gemini chalta hi nahi tha.
+Ab URL fix kar diya hai:
+
+https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent
+
+Ab Gemini sahi se chalta hai aur JSON me answer + confidence return karta hai.
+
+### 2. Criterion 2 - I don't know Fix
+Pehle Code node me keyword match na hone par ye jawab aata tha:
+Sorry, I could not find this in Falcons Sports Club info...
+
+Ab us line ko badal diya hai. Ab jab question facts me nahi hota to jawab aata hai:
+I don't know
+
+## Workflow
+
+Form Trigger -> Edit Fields -> HTTP Request (Gemini) -> Code -> Respond to Webhook
+
+## Test Result
+
+**Question 1:** What are the club timings?
+**Answer:** Club timings mil gayi ✅
+
+**Question 2:** What is the club president's favourite food?
+**Answer:** I don't know ✅
+
+## Files
+
+- `workflow.json` - Updated n8n workflow with both fixes
+- `README.md` - This file
